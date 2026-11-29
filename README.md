@@ -36,7 +36,7 @@ The screenshot shows the application's scan panel. The animation is made from th
 
 ### Run a packaged build
 
-On Windows, launch `UbuntuSecurityScanner-x86.exe` from the 32-bit build directory, or `LinGuard.exe` from the 64-bit directory. **Keep the complete build folder**, including `_internal`, alongside the executable. A 32-bit build can run on 32-bit Windows or on Windows with 32-bit application support. These local builds are not published releases.
+On Windows, launch `UbuntuSecurityScanner-x86.exe` from the 32-bit build directory, or `LinGuard.exe` from the 64-bit directory. **Keep the complete build folder**, including `_internal`, alongside the executable. A 32-bit build can run on 32-bit Windows or on Windows with 32-bit application support. Download the 32-bit archive from the repository Releases page; the 64-bit build is currently local.
 
 ### Run from source
 
