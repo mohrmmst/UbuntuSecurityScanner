@@ -11,7 +11,7 @@
 
 ![LinGuard interface animation](docs/images/scanner-demo.gif)
 
-[English](#english) · [فارسی](#فارسی) · [Sample report / گزارش نمونه](docs/sample-report.html)
+[English](README.md) · [فارسی](README.fa.md) · [Sample report / گزارش نمونه](docs/sample-report.html)
 
 </div>
 
@@ -36,7 +36,7 @@ The screenshot shows the application's scan panel. The animation is made from th
 
 ### Run a packaged build
 
-On Windows, launch `UbuntuSecurityScanner-x86.exe` from the 32-bit build directory, or `LinGuard.exe` from the 64-bit directory. **Keep the complete build folder**, including `_internal`, alongside the executable. A 32-bit build can run on 32-bit Windows or on Windows with 32-bit application support. Download the 32-bit archive from the repository Releases page; the 64-bit build is currently local.
+On Windows, launch `UbuntuSecurityScanner-x86.exe` from the 32-bit build directory, or `UbuntuSecurityScanner-x64.exe` from the 64-bit directory. **Keep the complete build folder**, including `_internal`, alongside the executable. A 32-bit build can run on 32-bit Windows or on Windows with 32-bit application support. Download the 32-bit or 64-bit archive from the repository Releases page.
 
 ### Run from source
 
@@ -84,41 +84,3 @@ utils/                  Scoring helpers
 assets/                 Application icon and fonts
 docs/                   Screenshots and synthetic report
 ```
-
----
-
-## فارسی
-
-**Ubuntu Security Scanner** یک برنامهٔ دسکتاپ ویندوزی برای بررسی وضعیت امنیت سرورهای Ubuntu و Debian از طریق SSH است. برنامه نتایج بررسی‌ها و امتیاز وزنی را نمایش می‌دهد و گزارش HTML و JSON می‌سازد.
-
-### امکانات
-
-- اتصال SSH با رمز عبور یا کلید خصوصی پشتیبانی‌شده.
-- بررسی به‌روزرسانی‌ها، کاربران، SSH، شبکه، فایل‌سیستم، سرویس‌ها، رمزنگاری، کانتینرها و موارد مرتبط.
-- نمایش وضعیت هر بررسی و امتیاز وزنی همراه با شواهد و پیشنهادها در موارد موجود.
-- خروجی HTML و JSON و امکان باز کردن گزارش از داخل برنامه.
-- پنج تم رنگی با حالت شب و روز و فونت پینار.
-- رابط فارسی و ترجمهٔ انگلیسی **ناقص**؛ بعضی پیام‌ها و نتایج همچنان فارسی هستند.
-
-تصویر بالا از خود برنامه گرفته شده و انیمیشن، نمای گرافیکی همان تصویر است. [گزارش نمونه](docs/sample-report.html) با داده‌های ساختگی تولید شده است.
-
-### اجرا
-
-در ویندوز، `UbuntuSecurityScanner-x86.exe` یا `LinGuard.exe` را از پوشهٔ مربوط به معماری خود اجرا کنید. پوشهٔ `_internal` و سایر فایل‌های کنار برنامه باید همراه آن باشند. برای اجرای کد منبع از دستورهای بخش انگلیسی استفاده کنید.
-
-آدرس سرور، پورت SSH، نام کاربری و رمز عبور یا مسیر کلید را وارد کنید؛ سپس اتصال را برقرار و بررسی را شروع کنید. گزارش‌ها در پوشهٔ `UbuntuSecurityReports` ذخیره می‌شوند.
-
-### ساخت نسخهٔ ۳۲ بیتی
-
-Python 3.11 **۳۲ بیتی** را نصب کنید و دستورهای بخش «Build a 32-bit executable» را اجرا کنید. فایل خروجی در پوشهٔ `dist_x86/UbuntuSecurityScanner-x86` ساخته می‌شود. اسکریپت ساخت، پایتون ۶۴ بیتی را برای این خروجی نمی‌پذیرد.
-
-### نکات امنیتی و محدودیت‌ها
-
-- فقط سرورهایی را بررسی کنید که اجازهٔ بررسی آن‌ها را دارید.
-- پیاده‌سازی فعلی SSH کلید میزبان ناشناخته را خودکار می‌پذیرد؛ پیش از ورود اطلاعات، هویت سرور و شبکه را جداگانه تأیید کنید.
-- امتیاز، خلاصه‌ای از بررسی‌هاست و تضمین امنیت یا گواهی انطباق نیست. نتیجه‌ها به دسترسی حساب و sudo وابسته‌اند.
-- قبل از انتشار در GitHub، گزارش‌ها، آدرس‌ها، فایل‌های `known_hosts`، کلیدها، رمزها، خروجی‌های ساخت و تاریخچهٔ Git را بررسی کنید. دربارهٔ مجوز بازنشر فونت پینار هم اطمینان حاصل کنید.
-
-### فناوری‌ها
-
-Python · CustomTkinter · Paramiko · Jinja2 · PyInstaller
