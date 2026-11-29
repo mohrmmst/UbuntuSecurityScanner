@@ -1,0 +1,596 @@
+<!-- report/templates/report.html -->
+<!DOCTYPE html>
+<html lang="{{ language }}" dir="{{ 'rtl' if language == 'fa' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ translations.title }} - {{ hostname }}</title>
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --bg: #07110c;
+            --panel: #0d1a13;
+            --panel2: #102219;
+            --line: #1d4934;
+            --text: #edf9f1;
+            --muted: #9fb9aa;
+            --green: #39d98a;
+            --green2: #1f9d63;
+            --red: #ff4d5f;
+            --red2: #a9273a;
+            --yellow: #f3c969;
+            --blue: #4a9eff;
+            --blue2: #1a6bb3;
+        }
+        
+        /* ===== RESET ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: radial-gradient(circle at top, #102319 0%, #07110c 48%, #040907 100%);
+            color: var(--text);
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(145deg, #10271b, #09150f);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 30px 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.28);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-title {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        
+        .header-title span {
+            color: var(--green);
+        }
+        
+        .header-sub {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .header-badge {
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-weight: 800;
+            border: 1px solid var(--green2);
+            color: var(--green);
+            background: #092117;
+            font-size: 14px;
+        }
+        
+        .header-badge.danger {
+            border-color: var(--red2);
+            color: #ff9aa5;
+            background: #2b0e14;
+        }
+        
+        .header-info {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .header-info strong {
+            color: var(--text);
+        }
+        
+        /* ===== SCORE SECTION ===== */
+        .score-section {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 7px solid var(--green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #08150f;
+            flex-shrink: 0;
+        }
+        
+        .score-circle.danger {
+            border-color: var(--red);
+            background: #180b0e;
+        }
+        
+        .score-circle .number {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .score-circle .label {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 2px;
+        }
+        
+        .score-info .score-label {
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        .score-info .score-label.good {
+            color: var(--green);
+        }
+        
+        .score-info .score-label.warning {
+            color: var(--yellow);
+        }
+        
+        .score-info .score-label.danger {
+            color: var(--red);
+        }
+        
+        .score-info .score-hint {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .score-info .score-meta {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+        
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px 18px;
+            text-align: center;
+        }
+        
+        .stat-card .label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+        
+        .stat-card.critical .number { color: var(--red); }
+        .stat-card.high .number { color: #ff7a7a; }
+        .stat-card.medium .number { color: var(--yellow); }
+        .stat-card.pass .number { color: var(--green); }
+        
+        /* ===== FINDINGS ===== */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 25px 0 15px;
+        }
+        
+        .finding {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-right: 5px solid var(--green);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin: 12px 0;
+            transition: all 0.2s;
+        }
+        
+        .finding:hover {
+            border-color: var(--green2);
+        }
+        
+        .finding.fail {
+            border-right-color: var(--red);
+        }
+        
+        .finding.warning {
+            border-right-color: var(--yellow);
+        }
+        
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .finding-title {
+            flex: 1;
+        }
+        
+        .finding-title .category {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .finding.fail .category {
+            color: var(--red);
+        }
+        
+        .finding.warning .category {
+            color: var(--yellow);
+        }
+        
+        .finding-title h3 {
+            font-size: 18px;
+            margin-top: 2px;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .badge.pass {
+            color: #83efb3;
+            background: #0b2418;
+            border-color: #237248;
+        }
+        
+        .badge.fail {
+            color: #ff9aa5;
+            background: #2b0e14;
+            border-color: #8f2738;
+        }
+        
+        .badge.warning {
+            color: #f3d97a;
+            background: #2b2610;
+            border-color: #8f7a27;
+        }
+        
+        .badge.info {
+            color: #9bc6ff;
+            background: #0d1c31;
+            border-color: #24466f;
+        }
+        
+        .finding .summary {
+            margin: 10px 0 12px;
+            color: #d8e9df;
+            font-size: 15px;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .evidence-box {
+            background: #06100b;
+            border: 1px solid #183426;
+            border-radius: 12px;
+            padding: 12px 15px;
+            overflow: hidden;
+        }
+        
+        .evidence-box .box-title {
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        
+        .evidence-box pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            color: #cfe4d7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: plaintext;
+        }
+        
+        .recommendation-box {
+            margin-top: 14px;
+            background: #0b2116;
+            border: 1px solid #1d4934;
+            border-radius: 12px;
+            padding: 13px 16px;
+        }
+        
+        .finding.fail .recommendation-box {
+            background: #220d12;
+            border-color: #63202d;
+        }
+        
+        .finding.warning .recommendation-box {
+            background: #221f0d;
+            border-color: #635a20;
+        }
+        
+        .recommendation-box .rec-title {
+            font-weight: 700;
+            color: var(--green);
+            font-size: 13px;
+        }
+        
+        .finding.fail .rec-title {
+            color: #ff8794;
+        }
+        
+        .finding.warning .rec-title {
+            color: #f3d97a;
+        }
+        
+        .recommendation-box .rec-text {
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        
+        /* ===== EMPTY STATE ===== */
+        .empty-safe {
+            padding: 20px;
+            border: 1px solid #237248;
+            background: #0b2418;
+            border-radius: 14px;
+            color: var(--green);
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            body { padding: 15px; }
+            .header { padding: 20px; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .score-section { flex-direction: column; align-items: flex-start; }
+            .evidence-grid { grid-template-columns: 1fr; }
+            .header-top { flex-direction: column; align-items: flex-start; }
+        }
+        
+        @media (max-width: 600px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .score-circle { width: 120px; height: 120px; }
+            .score-circle .number { font-size: 38px; }
+        }
+        
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07110c; }
+        ::-webkit-scrollbar-thumb { background: #1d4934; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2a6b4a; }
+        
+        /* ===== PRINT ===== */
+        @media print {
+            body { background: white; color: black; padding: 20px; }
+            .header { background: #f0f0f0; border-color: #ccc; }
+            .stat-card { background: #f5f5f5; border-color: #ddd; }
+            .finding { background: #fafafa; border-color: #ddd; }
+            .evidence-box { background: #f0f0f0; border-color: #ccc; }
+            .recommendation-box { background: #f5f5f5; border-color: #ddd; }
+            .badge.pass { color: #155724; background: #d4edda; border-color: #c3e6cb; }
+            .badge.fail { color: #721c24; background: #f8d7da; border-color: #f5c6cb; }
+            .badge.warning { color: #856404; background: #fff3cd; border-color: #ffc107; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="header-top">
+            <div>
+                <div class="header-title">🛡 {{ translations.title }}</div>
+                <div class="header-sub">{{ translations.host }}: <strong>{{ hostname }}</strong></div>
+            </div>
+            <div class="header-badge {% if has_findings %}danger{% endif %}">
+                {% if has_findings %}⚠️ {{ translations.fail_status }}{% else %}✅ {{ translations.pass_status }}{% endif %}
+            </div>
+        </div>
+        <div class="header-info">
+            <span>📅 {{ translations.date }}: <strong>{{ timestamp }}</strong></span>
+            <span>📊 {{ translations.total_checks }}: <strong>{{ total_checks }}</strong></span>
+        </div>
+        
+        <!-- Score -->
+        <div class="score-section">
+            <div class="score-circle {% if score < 60 %}danger{% endif %}">
+                <div class="number">{{ score }}</div>
+                <div class="label">/ 100</div>
+            </div>
+            <div class="score-info">
+                <div class="score-label {% if score >= 75 %}good{% elif score >= 60 %}warning{% else %}danger{% endif %}">
+                    {{ score_label }}
+                </div>
+                <div class="score-hint">{{ translations.score }} {{ translations.finding|lower }}</div>
+                <div class="score-meta">{{ translations.total_checks }}: {{ total_checks }} | {{ translations.pass }}: {{ pass_count }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== STATS ===== -->
+    <div class="stats">
+        <div class="stat-card critical">
+            <div class="label">{{ translations.critical }}</div>
+            <div class="number">{{ critical_count }}</div>
+        </div>
+        <div class="stat-card high">
+            <div class="label">{{ translations.high }}</div>
+            <div class="number">{{ high_count }}</div>
+        </div>
+        <div class="stat-card medium">
+            <div class="label">{{ translations.medium }}</div>
+            <div class="number">{{ medium_count }}</div>
+        </div>
+        <div class="stat-card pass">
+            <div class="label">{{ translations.pass }}</div>
+            <div class="number">{{ pass_count }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">{{ translations.total_checks }}</div>
+            <div class="number">{{ total_checks }}</div>
+        </div>
+    </div>
+    
+    <!-- ===== FINDINGS ===== -->
+    <div class="section-title">📋 {{ translations.finding }}s</div>
+    
+    <!-- Critical + High (FAIL) -->
+    {% for finding in findings.fail %}
+    <div class="finding fail">
+        <div class="finding-header">
+            <div class="finding-title">
+                <div class="category">{{ finding.category }} · {{ finding.id }}</div>
+                <h3>{{ finding.title }}</h3>
+            </div>
+            <span class="badge fail">{{ finding.severity }} · {{ translations.fail_status }}</span>
+        </div>
+        <div class="summary">{{ finding.summary }}</div>
+        <div class="evidence-grid">
+            <div class="evidence-box">
+                <div class="box-title">📌 {{ translations.evidence }}</div>
+                <pre>{{ finding.evidence }}</pre>
+            </div>
+            <div class="evidence-box">
+                <div class="box-title">🔧 {{ translations.technical }}</div>
+                <pre>{{ finding.technical }}</pre>
+            </div>
+        </div>
+        <div class="recommendation-box">
+            <div class="rec-title">💡 {{ translations.recommendation }}</div>
+            <div class="rec-text">{{ finding.recommendation }}</div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <!-- Warnings -->
+    {% for finding in findings.warning %}
+    <div class="finding warning">
+        <div class="finding-header">
+            <div class="finding-title">
+                <div class="category">{{ finding.category }} · {{ finding.id }}</div>
+                <h3>{{ finding.title }}</h3>
+            </div>
+            <span class="badge warning">⚠️ {{ translations.warning_status }}</span>
+        </div>
+        <div class="summary">{{ finding.summary }}</div>
+        <div class="evidence-grid">
+            <div class="evidence-box">
+                <div class="box-title">📌 {{ translations.evidence }}</div>
+                <pre>{{ finding.evidence }}</pre>
+            </div>
+            <div class="evidence-box">
+                <div class="box-title">🔧 {{ translations.technical }}</div>
+                <pre>{{ finding.technical }}</pre>
+            </div>
+        </div>
+        <div class="recommendation-box">
+            <div class="rec-title">💡 {{ translations.recommendation }}</div>
+            <div class="rec-text">{{ finding.recommendation }}</div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <!-- Pass (Info) -->
+    {% if findings.pass %}
+    <details style="margin-top: 20px;">
+        <summary style="cursor: pointer; color: var(--green); font-weight: 700; font-size: 16px;">
+            ✅ {{ translations.pass }} ({{ findings.pass|length }})
+        </summary>
+        <div style="margin-top: 12px;">
+            {% for finding in findings.pass %}
+            <div class="finding" style="border-right-color: var(--green); opacity: 0.8;">
+                <div class="finding-header">
+                    <div class="finding-title">
+                        <div class="category">{{ finding.category }} · {{ finding.id }}</div>
+                        <h3 style="font-size: 15px;">{{ finding.title }}</h3>
+                    </div>
+                    <span class="badge pass">✅ {{ translations.pass_status }}</span>
+                </div>
+                <div class="summary" style="font-size: 13px; color: var(--muted);">{{ finding.summary }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </details>
+    {% endif %}
+    
+    <!-- No findings -->
+    {% if not findings.fail and not findings.warning and not findings.info and findings.pass %}
+    <div class="empty-safe">
+        ✅ {{ translations.pass_status }} — {{ translations.title }} {{ translations.finding|lower }} {{ translations.pass|lower }}
+    </div>
+    {% endif %}
+    
+    {% for finding in findings.info + findings.na %}
+    <div class="finding">
+        <h3>ℹ️ [{{ finding.id }}] {{ finding.title }} — {{ finding.status }}</h3>
+        <p>{{ finding.summary }}</p><pre>{{ finding.evidence }}</pre>
+        <p>{{ finding.recommendation }}</p>
+    </div>
+    {% endfor %}
+    <!-- ===== FOOTER ===== -->
+    <div style="text-align: center; color: var(--muted); padding: 30px 0 10px; font-size: 13px; border-top: 1px solid var(--line); margin-top: 30px;">
+        🛡 Ubuntu Security Scanner · {{ translations.title }}
+        <br>
+        {{ timestamp }}
+    </div>
+    
+</div>
+</body>
+</html>
