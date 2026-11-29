@@ -6,8 +6,6 @@
 
 [English](https://github.com/mohrmmst/UbuntuSecurityScanner/blob/main/README.md) · [فارسی](https://github.com/mohrmmst/UbuntuSecurityScanner/blob/main/README.fa.md) · [Downloads](https://github.com/mohrmmst/UbuntuSecurityScanner/releases/tag/v1.0)
 
-![Application preview](docs/images/scanner-demo.gif)
-
 </div>
 
 ## Overview
@@ -24,7 +22,7 @@ Ubuntu Security Scanner is a Windows desktop application that checks the securit
 
 ![Example security report](docs/images/report.png)
 
-The animation is made from an application screenshot; it is not a recording of a scan. The repository also includes a [synthetic HTML report source](https://github.com/mohrmmst/UbuntuSecurityScanner/blob/main/docs/sample-report.html); download it and open it locally to view it as a web page.
+The repository also includes a [synthetic HTML report source](https://github.com/mohrmmst/UbuntuSecurityScanner/blob/main/docs/sample-report.html); download it and open it locally to view it as a web page.
 
 ## Features
 
@@ -34,6 +32,10 @@ The animation is made from an application screenshot; it is not a recording of a
 - Generate HTML and JSON reports.
 - Choose from five colour themes with light and dark modes.
 - Persian interface and a **partial** English translation; some scan messages and findings remain in Persian.
+
+## Scoring method
+
+The score is a project-defined weighted checklist, not a certified implementation of CIS, NIST, or another named benchmark. For each result with a positive weight, PASS earns 100% of its weight, WARNING earns 50%, and FAIL earns zero; INFO and NA are excluded from both the earned and possible totals. The result is `round(100 × earned weight / possible weight)`, bounded to 1–100; if no eligible checks exist, it is 1. The weights are assigned by the project and the thresholds are: 90–100 Excellent, 75–89 Good, 60–74 Needs Attention, 40–59 Weak and 1–39 Critical. The number is not a probability of compromise or a compliance certification; missing access and incomplete evidence can affect the results. See [`utils/scoring.py`](utils/scoring.py) and the check implementations for the exact rules.
 
 ## Download and run
 
