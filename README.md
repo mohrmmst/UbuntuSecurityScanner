@@ -21,7 +21,11 @@ Ubuntu Security Scanner is a Windows desktop application for reviewing the secur
 
 ### A closer look
 
-![Scanner interface](docs/images/scanner.png)
+![Scanner interface](docs/images/scanner-en.png)
+
+**Example HTML report**
+
+![Security report](docs/images/report.png)
 
 The screenshot shows the application's scan panel. The animation is made from the application screenshot; it is a visual preview, not a recording of a scan. The [sample HTML report](docs/sample-report.html) was generated from synthetic findings and contains no real server data.
 

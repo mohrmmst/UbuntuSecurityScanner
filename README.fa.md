@@ -6,7 +6,11 @@
 
 [English](README.md) · [فارسی](README.fa.md) · [گزارش نمونه](docs/sample-report.html)
 
-![نمای کامل برنامه](docs/images/scanner.png)
+![نمای کامل برنامه](docs/images/scanner-fa.png)
+
+**نمونهٔ گزارش خروجی**
+
+![گزارش امنیت](docs/images/report.png)
 
 </div>
 
